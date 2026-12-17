@@ -1,0 +1,99 @@
+:root {
+  --bg: #fff; --fg: #000; --track: #efefef; --dim: #6b6b6b;
+  --spring: cubic-bezier(.3, 1.25, .5, 1);
+  --glide: cubic-bezier(.22, 1, .36, 1);
+  --ease: cubic-bezier(.25, .1, .25, 1);
+  color-scheme: light;
+}
+[data-theme=dark] { --bg: #000; --fg: #fff; --track: #1c1c1c; --dim: #9a9a9a; color-scheme: dark; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none; }
+html { background: var(--bg); transition: background .35s var(--ease); }
+body {
+  width: 300px; padding: 14px 16px 16px;
+  color: var(--fg);
+  font: 500 14px/1.2 -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  transition: color .35s var(--ease);
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; }
+input:focus-visible { outline: none; }
+
+header { display: flex; align-items: center; gap: 12px; height: 28px; margin-bottom: 12px; }
+#title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#title.error { white-space: normal; font-size: 12px; }
+.text { font-weight: 600; border-radius: 6px; transition: opacity .2s; }
+.text:hover { opacity: .6; }
+#reset { animation: appear .25s var(--ease); font-weight: 500; color: var(--dim); }
+.icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; margin-right: -4px; transition: background .2s; }
+.icon:hover { background: var(--track); }
+.icon svg { transition: transform .5s var(--spring); }
+[data-theme=dark] .icon svg { transform: rotate(180deg); }
+@keyframes appear { from { opacity: 0; transform: translateX(4px); } }
+
+main { display: grid; gap: 10px; transition: opacity .25s; }
+main[inert] { opacity: .3; }
+
+.slider, #record {
+  position: relative; display: flex; align-items: center; height: 54px;
+  border-radius: 18px; overflow: hidden; isolation: isolate; background: var(--track);
+  transition: background .35s var(--ease), color .35s var(--ease), transform .25s var(--spring);
+}
+.slider { justify-content: space-between; padding: 0 18px; }
+.slider:active, #record:active { transform: scale(.98); }
+.fill {
+  position: absolute; inset: 0; background: var(--fg);
+  transform: translateX(calc((var(--at, 0) - 1) * 100%));
+  transition: transform .4s var(--glide), background .35s var(--ease);
+}
+.slider.dragging .fill { transition-duration: 0s, .35s; }
+/* White in "difference" mode inverts itself wherever the fill passes under it. */
+.name, output { position: relative; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+output, time { font-variant-numeric: tabular-nums; }
+.slider input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; appearance: none;
+}
+.slider input::-webkit-slider-thumb { appearance: none; width: 1px; height: 54px; }
+
+#record { width: 100%; }
+#record > * { position: absolute; }
+.glyph {
+  width: 14px; height: 14px; border-radius: 7px; background: currentColor; left: calc(50% - 35px);
+  transition: left .45s var(--glide), border-radius .3s var(--ease), background .35s var(--ease);
+}
+.label { left: calc(50% - 12px); transition: opacity .2s, transform .35s var(--ease); }
+#wave { left: 46px; width: 150px; height: 30px; opacity: 0; transition: opacity .3s; }
+#time { right: 18px; opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .35s var(--ease); }
+.recording #record { background: var(--fg); color: var(--bg); }
+.recording .glyph { left: 18px; border-radius: 3px; }
+.recording .label { opacity: 0; transform: translateX(-10px); }
+.recording #wave { opacity: 1; transition-delay: .12s; }
+.recording #time { opacity: 1; transform: none; transition-delay: .12s; }
+
+.formats {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 36px; padding: 3px;
+  border-radius: 12px; background: var(--track); transition: background .35s var(--ease), opacity .3s;
+}
+.recording .formats { opacity: .4; pointer-events: none; }
+.formats label { position: relative; display: grid; place-items: center; border-radius: 9px; cursor: pointer; font-size: 13px; }
+.formats input { position: absolute; opacity: 0; }
+.formats label span { color: var(--dim); transition: color .25s; }
+.formats :checked + span { color: var(--bg); }
+.formats .thumb {
+  position: absolute; inset: 3px auto 3px 3px; width: calc(50% - 3px); border-radius: 9px; background: var(--fg);
+  transition: transform .35s var(--spring), background .35s var(--ease);
+}
+.formats:has([value=mp3]:checked) .thumb { transform: translateX(100%); }
+
+.drawer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s var(--ease), opacity .25s; }
+.drawer.open { grid-template-rows: 1fr; opacity: 1; }
+.drawer > div { overflow: hidden; display: flex; justify-content: space-between; min-height: 0; }
+.drawer p, .drawer button { margin: 14px 2px 2px; }
+.drawer p { color: var(--dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }
+}

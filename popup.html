@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Slowverb</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <p id="title" aria-live="polite">Slowverb</p>
+    <button id="reset" class="text" hidden>Reset</button>
+    <button id="theme" class="icon" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="controls">
+    <label class="slider">
+      <span class="fill"></span>
+      <span class="name">Slowed</span><output id="speedOut">1.00×</output>
+      <input id="speed" type="range" min="0" max="50" value="0" aria-label="Slowed">
+    </label>
+    <label class="slider">
+      <span class="fill"></span>
+      <span class="name">Reverb</span><output id="reverbOut">0%</output>
+      <input id="reverb" type="range" min="0" max="100" value="0" aria-label="Reverb">
+    </label>
+
+    <button id="record" aria-label="Record" aria-pressed="false">
+      <span class="glyph"></span>
+      <span class="label">Record</span>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <time id="time">0:00</time>
+    </button>
+
+    <div class="formats" role="radiogroup" aria-label="File format">
+      <span class="thumb"></span>
+      <label><input type="radio" name="format" value="wav" checked><span>WAV</span></label>
+      <label><input type="radio" name="format" value="mp3"><span>MP3</span></label>
+    </div>
+  </main>
+
+  <div id="pending" class="drawer" inert>
+    <div><p>Recording not saved</p><button id="save" class="text">Save</button></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
